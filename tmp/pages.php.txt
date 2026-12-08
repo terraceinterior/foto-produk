@@ -1,0 +1,192 @@
+
+function page_info(array $cat, string $slug): void {
+    $pages = [
+        'syarat-ketentuan' => 'Syarat & Ketentuan',
+        'kebijakan-privasi' => 'Kebijakan Privasi',
+        'pengiriman-retur' => 'Kebijakan Pengiriman & Retur',
+        'kontak' => 'Kontak',
+    ];
+    $title = $pages[$slug];
+    $wa = $cat['mainWa'] ?? '';
+    $waTxt = $wa !== '' ? h($wa) : 'admin';
+    $waA = '<a href="' . h(wa_link($wa, 'Halo Megawarna, saya mau tanya.')) . '">WhatsApp admin (' . $waTxt . ')</a>';
+    $desc = [
+        'syarat-ketentuan' => 'Syarat dan ketentuan berbelanja di toko online Megawarna Paint Store: akun bisnis, harga, pemesanan lewat WhatsApp, pembayaran transfer, dan faktur pajak.',
+        'kebijakan-privasi' => 'Kebijakan privasi Megawarna Paint Store: data apa yang kami kumpulkan, untuk apa, siapa yang menerimanya, dan hak Anda atas data pribadi.',
+        'pengiriman-retur' => 'Kebijakan pengiriman dan retur Megawarna: pengiriman ke seluruh Indonesia, ambil di toko Bandar Lampung, retur barang rusak atau salah kirim dalam 2x24 jam.',
+        'kontak' => 'Hubungi Megawarna Paint Store (CV Megawarna): alamat toko di Bandar Lampung dan nomor WhatsApp admin.',
+    ][$slug];
+    layout_top($title, $cat, '', $desc);
+    ?>
+<div class="wrap narrow legal">
+  <nav class="legal-nav" aria-label="Informasi toko"><?php foreach ($pages as $k => $t): ?><a href="/<?= $k ?>"<?= $k === $slug ? ' aria-current="page"' : '' ?>><?= h($t) ?></a><?php endforeach; ?></nav>
+  <h1 class="display h1"><?= h($title) ?></h1>
+<?php if ($slug === 'pengiriman-retur'): ?>
+  <p class="meta small muted">Berlaku sejak 8 Desember 2026</p>
+  <p class="lead">Kami mengirim ke seluruh Indonesia dan menerima retur untuk barang yang rusak dalam pengiriman atau salah kirim, dengan laporan paling lambat 2x24 jam setelah barang diterima.</p>
+
+  <h2>Pilihan pengambilan dan pengiriman</h2>
+  <ul>
+    <li><strong>Ambil di toko</strong>, gratis, di salah satu toko kami di Bandar Lampung (<a href="/kontak">lihat alamat</a>). Barang bisa diambil setelah admin mengonfirmasi pesanan siap.</li>
+    <li><strong>Antar ke alamat di Bandar Lampung dan sekitarnya.</strong> Jadwal dan ongkos antar dikonfirmasi admin lewat WhatsApp sebelum Anda membayar.</li>
+    <li><strong>Pengiriman ke luar Lampung</strong> menggunakan jasa ekspedisi atau kargo ke seluruh Indonesia. Estimasi waktu tiba 3–7 hari setelah barang diserahkan ke ekspedisi, tergantung kota tujuan.</li>
+  </ul>
+
+  <h2>Ongkos kirim</h2>
+  <p>Ongkos kirim dihitung berdasarkan berat, volume, dan tujuan, lalu dikonfirmasi admin bersama total pesanan sebelum Anda transfer. Ongkos kirim ditanggung pembeli, kecuali untuk pengiriman ulang barang retur yang sudah kami setujui.</p>
+
+  <h2>Waktu proses pesanan</h2>
+  <ul>
+    <li>Pesanan diproses setelah pembayaran kami terima.</li>
+    <li>Produk berstatus <strong>Ready</strong> disiapkan pada hari kerja yang sama atau berikutnya. Cat tinting perlu waktu pencampuran warna.</li>
+    <li>Produk berstatus <strong>Indent</strong> perlu 2–4 hari kerja tambahan sebelum dikirim.</li>
+  </ul>
+
+  <h2>Retur: kapan bisa diajukan</h2>
+  <p>Retur hanya diterima untuk:</p>
+  <ul>
+    <li><strong>Barang rusak dalam pengiriman</strong>, misalnya kaleng penyok sampai bocor, tutup terbuka, atau isi tumpah.</li>
+    <li><strong>Salah kirim</strong>, yaitu produk, warna, ukuran, atau jumlah tidak sesuai pesanan yang sudah dikonfirmasi admin.</li>
+  </ul>
+  <p>Retur tidak diterima untuk:</p>
+  <ul>
+    <li>Cat yang sudah dibuat sesuai kode warna pesanan, tetapi warnanya dirasa kurang cocok. Warna di layar bisa berbeda dari warna aslinya, jadi cek kipas warna (color fan) di toko atau minta sampel bila ragu.</li>
+    <li>Barang yang sudah dibuka atau dipakai, kecuali salah kirim yang baru diketahui saat dibuka.</li>
+    <li>Kerusakan karena penyimpanan atau penanganan setelah barang diterima.</li>
+    <li>Laporan yang masuk lewat dari 2x24 jam setelah barang diterima.</li>
+  </ul>
+
+  <h2>Cara mengajukan retur</h2>
+  <ul>
+    <li>Hubungi <?= $waA ?> paling lambat 2x24 jam setelah barang diterima.</li>
+    <li>Kirim nama pemesan, tanggal pesanan, foto atau video saat membuka paket, foto kerusakan, dan foto label produk.</li>
+    <li>Admin memeriksa laporan dan memberi jawaban. Jika diminta, kembalikan barang sesuai arahan admin. Ongkos kirim pengembalian untuk retur yang disetujui kami tanggung.</li>
+  </ul>
+
+  <h2>Penyelesaian: ganti barang atau dana kembali</h2>
+  <p>Untuk retur yang disetujui, Anda bisa memilih:</p>
+  <ul>
+    <li><strong>Ganti barang yang sama</strong>, dikirim ulang tanpa biaya tambahan.</li>
+    <li><strong>Pengembalian dana</strong> lewat transfer ke rekening atas nama pemesan, sebesar harga barang yang diretur. Dana ditransfer paling lambat 7 hari kerja setelah retur disetujui.</li>
+  </ul>
+
+  <h2>Pembatalan pesanan</h2>
+  <p>Pesanan bisa dibatalkan tanpa biaya selama belum dibayar. Pesanan yang sudah dibayar tapi belum dikirim bisa dibatalkan dengan menghubungi admin, kecuali cat tinting yang sudah dibuat sesuai pesanan.</p>
+
+<?php elseif ($slug === 'syarat-ketentuan'): ?>
+  <p class="meta small muted">Berlaku sejak 8 Desember 2026</p>
+  <p class="lead">Dengan memakai situs shop.megawarna.id dan memesan di sini, Anda menyetujui ketentuan berikut. Toko online ini dikelola oleh CV Megawarna, toko cat di Bandar Lampung sejak 2002.</p>
+
+  <h2>Akun bisnis</h2>
+  <ul>
+    <li>Pemesanan di toko online ini khusus untuk pemilik akun bisnis. Anda wajib mengisi data perusahaan, NPWP, email, dan nomor WhatsApp yang benar dan masih aktif.</li>
+    <li>Jaga kerahasiaan kata sandi Anda. Aktivitas yang dilakukan dengan akun Anda menjadi tanggung jawab Anda.</li>
+    <li>Kami berhak menangguhkan akun yang memakai data palsu atau menyalahgunakan layanan.</li>
+  </ul>
+
+  <h2>Produk, harga, dan stok</h2>
+  <ul>
+    <li>Harga tercantum dalam Rupiah dan dapat berubah sewaktu-waktu. Harga yang berlaku adalah harga yang dikonfirmasi admin untuk pesanan Anda.</li>
+    <li>Minimal pembelian <?= MIN_VOL ?> liter per produk. Warna dan ukuran dari produk yang sama boleh dicampur.</li>
+    <li>Ketersediaan stok dikonfirmasi admin. Produk berstatus Indent perlu waktu tambahan 2–4 hari kerja.</li>
+    <li>Warna di layar hanya gambaran. Hasil warna asli bisa berbeda karena pengaturan layar, pencahayaan, dan permukaan yang dicat.</li>
+  </ul>
+
+  <h2>Pemesanan</h2>
+  <ul>
+    <li>Isi keranjang dikirim ke admin toko pilihan Anda lewat WhatsApp.</li>
+    <li>Pesanan baru mengikat setelah admin mengonfirmasi stok, ongkos kirim, dan total pembayaran, lalu Anda membayar.</li>
+    <li>Kami bisa menolak atau membatalkan pesanan jika stok habis, ada kesalahan harga, atau data pesanan tidak lengkap. Dana yang sudah masuk akan dikembalikan penuh.</li>
+  </ul>
+
+  <h2>Pembayaran</h2>
+  <ul>
+    <li>Pembayaran hanya lewat transfer ke rekening resmi <strong><?= h(BANK['bank']) ?> <?= h(BANK['no']) ?> a/n <?= h(BANK['nama']) ?></strong>.</li>
+    <li>Transfer dilakukan setelah admin mengonfirmasi total. Kami tidak pernah meminta transfer ke rekening lain, kode OTP, atau kata sandi Anda.</li>
+    <li>Pesanan diproses setelah dana kami terima.</li>
+  </ul>
+
+  <h2>Faktur pajak</h2>
+  <p>Faktur pajak (e-Faktur) bisa diminta saat memesan. Faktur dibuat atas NPWP yang terdaftar di akun Anda dan dikirim ke email yang Anda isi setelah pembayaran lunas. Pastikan nama dan alamat sesuai NPWP sudah benar, karena faktur yang sudah terbit tidak selalu bisa diubah.</p>
+
+  <h2>Pengiriman dan retur</h2>
+  <p>Ketentuan pengiriman, retur, dan pengembalian dana ada di <a href="/pengiriman-retur">Kebijakan Pengiriman &amp; Retur</a>.</p>
+
+  <h2>Pemakaian produk</h2>
+  <p>Ikuti petunjuk pemakaian di kemasan dan lembar data teknis produsen. Hasil akhir pengecatan juga dipengaruhi kondisi permukaan, cuaca, dan cara aplikasi, sehingga di luar tanggung jawab kami. Garansi produk, jika ada, mengikuti ketentuan masing-masing produsen.</p>
+
+  <h2>Data pribadi</h2>
+  <p>Cara kami memakai dan melindungi data Anda dijelaskan di <a href="/kebijakan-privasi">Kebijakan Privasi</a>.</p>
+
+  <h2>Perubahan ketentuan</h2>
+  <p>Kami dapat memperbarui ketentuan ini sewaktu-waktu. Versi terbaru selalu ada di halaman ini, dan pesanan yang sudah dikonfirmasi tetap mengikuti ketentuan saat pesanan dibuat.</p>
+
+  <h2>Hukum yang berlaku</h2>
+  <p>Ketentuan ini tunduk pada hukum Republik Indonesia. Perselisihan diselesaikan lebih dulu secara musyawarah.</p>
+
+  <h2>Hubungi kami</h2>
+  <p>Pertanyaan tentang ketentuan ini bisa disampaikan lewat <?= $waA ?> atau ke toko kami (<a href="/kontak">lihat kontak</a>).</p>
+
+<?php elseif ($slug === 'kebijakan-privasi'): ?>
+  <p class="meta small muted">Berlaku sejak 8 Desember 2026</p>
+  <p class="lead">CV Megawarna menghargai privasi Anda. Halaman ini menjelaskan data apa yang kami kumpulkan di shop.megawarna.id, untuk apa, dan bagaimana kami menjaganya, sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+
+  <h2>Data yang kami kumpulkan</h2>
+  <ul>
+    <li><strong>Data akun bisnis:</strong> nama, nama perusahaan, NPWP, email, nomor WhatsApp, dan kata sandi (disimpan dalam bentuk terenkripsi).</li>
+    <li><strong>Data pesanan:</strong> produk yang dipesan, alamat pengiriman, toko pilihan, dan catatan pesanan.</li>
+    <li><strong>Data faktur pajak:</strong> nama dan alamat sesuai NPWP serta email penerima faktur, jika Anda meminta faktur pajak.</li>
+    <li><strong>Data teknis:</strong> cookie sesi untuk menjaga Anda tetap masuk dan menyimpan isi keranjang. Kami tidak memakai cookie iklan.</li>
+  </ul>
+  <p>Kami tidak meminta dan tidak menyimpan nomor kartu kredit atau data perbankan Anda. Pembayaran dilakukan lewat transfer bank yang Anda lakukan sendiri.</p>
+
+  <h2>Untuk apa data dipakai</h2>
+  <ul>
+    <li>Memproses pesanan, mengonfirmasi stok, ongkos kirim, dan pembayaran.</li>
+    <li>Mengirim barang ke alamat Anda.</li>
+    <li>Menerbitkan faktur pajak atas permintaan Anda.</li>
+    <li>Memverifikasi email, menjaga keamanan akun, dan menghubungi Anda soal pesanan.</li>
+  </ul>
+
+  <h2>Dengan siapa data dibagikan</h2>
+  <p>Kami tidak menjual atau menyewakan data Anda. Data hanya dibagikan seperlunya kepada:</p>
+  <ul>
+    <li>Jasa ekspedisi atau kargo, berupa nama, nomor telepon, dan alamat pengiriman.</li>
+    <li>Direktorat Jenderal Pajak, untuk penerbitan faktur pajak.</li>
+    <li>Penyedia layanan yang membantu operasional toko, seperti hosting situs, pengiriman email, dan WhatsApp.</li>
+    <li>Pihak berwenang, jika diwajibkan oleh hukum.</li>
+  </ul>
+
+  <h2>Keamanan dan penyimpanan</h2>
+  <p>Situs ini memakai koneksi terenkripsi (HTTPS) dan kata sandi disimpan dalam bentuk terenkripsi. Data disimpan selama akun Anda aktif atau selama diwajibkan aturan perpajakan dan pembukuan.</p>
+
+  <h2>Hak Anda</h2>
+  <p>Anda berhak meminta salinan, memperbaiki, atau menghapus data pribadi Anda, serta menarik persetujuan pemakaian data. Ajukan permintaan lewat <?= $waA ?>. Data yang wajib kami simpan untuk keperluan pajak tetap disimpan sesuai ketentuan.</p>
+
+  <h2>Perubahan kebijakan</h2>
+  <p>Kebijakan ini dapat diperbarui sewaktu-waktu. Versi terbaru selalu ada di halaman ini.</p>
+
+<?php else: ?>
+  <p class="lead">Megawarna Paint Store dikelola oleh CV Megawarna, toko cat di Bandar Lampung sejak 2002. Hubungi admin lewat WhatsApp atau kunjungi salah satu toko kami.</p>
+  <h2>Admin toko online</h2>
+  <p><?= $waA ?></p>
+  <h2>Toko kami</h2>
+  <div class="legal-stores">
+  <?php foreach ($cat['stores'] ?? [] as $s): ?>
+    <div class="card pad">
+      <h3><?= h($s['name']) ?></h3>
+      <p class="small muted"><?= h($s['addr']) ?></p>
+      <?php if (!empty($s['wa'])): ?><p class="small"><a href="<?= h(wa_link($s['wa'], 'Halo Megawarna ' . $s['name'] . ', saya mau tanya.')) ?>">WhatsApp <?= h($s['wa']) ?></a></p><?php endif; ?>
+    </div>
+  <?php endforeach; ?>
+  </div>
+  <h2>Informasi lain</h2>
+  <ul>
+    <li><a href="/pengiriman-retur">Kebijakan Pengiriman &amp; Retur</a></li>
+    <li><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a></li>
+    <li><a href="/kebijakan-privasi">Kebijakan Privasi</a></li>
+  </ul>
+<?php endif; ?>
+</div>
+<?php layout_bottom($cat);
+}
